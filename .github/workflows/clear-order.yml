@@ -1,0 +1,23 @@
+name: Clear Daily Order
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clear today's order
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          TODAY=$(date +%Y-%m-%d)
+          
+          curl -X POST "$SUPABASE_URL/rest/v1/orders" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=representation" \
+            -d "{\"date\":\"$TODAY\",\"breakfast\":[],\"lunch\":[],\"dinner\":[]}"

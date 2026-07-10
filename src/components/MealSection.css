@@ -1,0 +1,36 @@
+.meal-section {
+  margin-bottom: 20px;
+}
+
+.meal-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 12px;
+  padding-left: 4px;
+  position: relative;
+}
+
+.meal-section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+.meal-section-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meal-section-empty {
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  padding: 32px 0;
+}

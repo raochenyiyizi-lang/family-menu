@@ -1,0 +1,73 @@
+:root {
+  --color-primary: #c75d3a;
+  --color-primary-dark: #a8482a;
+  --color-primary-light: rgba(199, 93, 58, 0.18);
+  --color-accent: #4a7c59;
+  --color-accent-dark: #3a6347;
+
+  /* 便当盒主题色：原木 + 米黄 + 墨绿 + 赭石 */
+  --wood: #6b4423;
+  --wood-light: #8b6240;
+  --wood-grain: #5a3818;
+  --lacquer: #1c1a17;
+  --rice: #f6efe0;
+  --rice-deep: #ebe1ca;
+  --morning: #f2b86b;     /* 早餐：朝阳光 */
+  --noon: #c75d3a;        /* 午餐：朱漆 */
+  --evening: #3d5a6c;     /* 晚餐：暮色 */
+
+  --color-bg: #f6efe0;
+  --color-card: #fdfaf2;
+  --color-text: #2b2118;
+  --color-text-light: #7a6c5e;
+  --color-border: #d8c9a8;
+  --color-spicy: #c75d3a;
+
+  --font-display: "Shippori Mincho", "Noto Serif SC", "Songti SC", "STSong",
+    "SimSun", serif;
+  --font-body: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at top, #faf3df 0%, #f0e6cd 60%, #e8dcc0 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+button {
+  outline: none;
+  font-family: inherit;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--rice);
+}

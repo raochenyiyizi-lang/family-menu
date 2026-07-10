@@ -1,0 +1,105 @@
+.mode-select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 24px;
+  gap: 48px;
+}
+
+.mode-select-header {
+  text-align: center;
+}
+
+.mode-select-header h1 {
+  font-size: 2rem;
+  margin: 0 0 8px;
+  color: var(--color-text);
+}
+
+.mode-select-subtitle {
+  color: var(--color-text-light);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mode-select-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.mode-btn:active {
+  transform: scale(0.97);
+}
+
+.mode-btn-order {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.mode-btn-order:hover {
+  background: var(--color-primary-dark);
+}
+
+.mode-btn-cook {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.mode-btn-cook:hover {
+  background: var(--color-accent-dark);
+}
+
+.mode-btn-manage {
+  background: var(--wood);
+  color: #fff;
+  position: relative;
+}
+
+.mode-btn-manage:hover {
+  background: var(--wood-light);
+}
+
+.mode-btn-manage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    rgba(0, 0, 0, 0.05) 10px 11px
+  );
+  pointer-events: none;
+  border-radius: 16px;
+}
+
+.mode-btn-icon {
+  font-size: 2.5rem;
+}
+
+.mode-btn-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.mode-btn-desc {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}

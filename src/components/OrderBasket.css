@@ -1,0 +1,365 @@
+/* ============================
+   OrderBasket - 便当小票夹
+   浮动按钮 + 展开面板
+   ============================ */
+
+.order-basket {
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  z-index: 1000;
+  font-family: var(--font-display);
+}
+
+/* ---------- 浮动按钮 ---------- */
+.basket-fab {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--wood);
+  background: var(--rice);
+  color: var(--wood);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 2px 0 var(--wood-grain),
+    0 4px 12px rgba(107, 68, 35, 0.25);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+
+.basket-fab:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 0 var(--wood-grain),
+    0 8px 16px rgba(107, 68, 35, 0.3);
+}
+
+.basket-fab:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 0 var(--wood-grain),
+    0 2px 8px rgba(107, 68, 35, 0.2);
+}
+
+.basket-fab-icon {
+  font-size: 1.4rem;
+  filter: saturate(0.8);
+}
+
+.basket-fab-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.basket-fab-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--noon);
+  color: var(--rice);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 2px var(--rice),
+    0 2px 4px rgba(199, 93, 58, 0.4);
+  animation: countPulse 2s ease-in-out infinite;
+}
+
+@keyframes countPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ---------- 展开面板 ---------- */
+.basket-panel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  width: 280px;
+  max-height: 60vh;
+  background: var(--rice);
+  border: 1.5px solid var(--wood);
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 var(--wood-grain),
+    0 8px 24px rgba(107, 68, 35, 0.3);
+  overflow: hidden;
+  animation: panelIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes panelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- 木钉（四角） ---------- */
+.basket-pin {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--wood-light);
+  border-radius: 50%;
+  border: 1px solid var(--wood-grain);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.basket-pin--tl { top: 8px; left: 8px; }
+.basket-pin--tr { top: 8px; right: 8px; }
+.basket-pin--bl { bottom: 8px; left: 8px; }
+.basket-pin--br { bottom: 8px; right: 8px; }
+
+/* ---------- 标题 ---------- */
+.basket-header {
+  padding: 14px 14px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #faf3df 0%, var(--rice) 100%);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.basket-header-kanji {
+  width: 28px;
+  height: 28px;
+  background: var(--noon);
+  color: var(--rice);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.3),
+    0 1px 3px rgba(199, 93, 58, 0.4);
+  transform: rotate(-6deg);
+}
+
+.basket-header-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--wood);
+  letter-spacing: 0.2em;
+}
+
+/* ---------- 内容区 ---------- */
+.basket-content {
+  padding: 12px 14px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.basket-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: var(--color-text-light);
+}
+
+.basket-empty-icon {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+.basket-empty-text {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+}
+
+/* ---------- 分组 ---------- */
+.basket-group {
+  margin-bottom: 12px;
+}
+
+.basket-group:last-child {
+  margin-bottom: 0;
+}
+
+.basket-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.basket-group-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--wood);
+  letter-spacing: 0.15em;
+}
+
+.basket-clear {
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px solid var(--noon);
+  border-radius: 2px;
+  color: var(--noon);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.basket-clear:hover {
+  background: var(--noon);
+  color: var(--rice);
+}
+
+/* ---------- 菜品项 ---------- */
+.basket-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.basket-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #fffdf5;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.basket-item:hover {
+  background: #fff9ed;
+}
+
+.basket-item-icon {
+  font-size: 1rem;
+}
+
+.basket-item-name {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.basket-item-remove {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--noon);
+  color: var(--noon);
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-family: var(--font-display);
+}
+
+.basket-item-remove:hover {
+  background: var(--noon);
+  color: var(--rice);
+  transform: scale(1.1);
+}
+
+/* ---------- 底部清空 ---------- */
+.basket-footer {
+  padding: 10px 14px;
+  border-top: 1px dashed var(--color-border);
+  background: linear-gradient(180deg, var(--rice) 0%, #faf3df 100%);
+}
+
+.basket-clear-all {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid var(--wood);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--wood);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.basket-clear-all:hover {
+  background: var(--wood);
+  color: var(--rice);
+}
+
+.basket-clear-all-seal {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--noon);
+  color: var(--rice);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(199, 93, 58, 0.3);
+}
+
+/* ---------- 动画 ---------- */
+.basket-group {
+  animation: groupIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes groupIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.basket-item {
+  animation: itemIn 0.3s ease;
+}
+
+@keyframes itemIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,407 @@
+/* ============================
+   蕞后——便当盒 (Bento Tabs)
+   概念：木头外盒 + 三格饭 + 朱漆印章
+   ============================ */
+
+.bento-tabs {
+  --tab-h: 96px;
+  position: relative;
+  padding: 0;
+  margin: 0 0 8px;
+  user-select: none;
+}
+
+/* 上下两条极细的木纹分隔线 */
+.bento-tabs-rule {
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--wood-grain) 0 6px,
+    transparent 6px 12px
+  );
+  opacity: 0.55;
+  position: relative;
+}
+.bento-tabs-rule--bottom {
+  margin-top: 0;
+  opacity: 0.35;
+}
+
+.bento-tabs-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: stretch;
+  position: relative;
+  background: linear-gradient(180deg, #fbf3df 0%, #f0e2c2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(107, 68, 35, 0.15);
+}
+
+/* 盒内两竖细木纹分隔 */
+.bento-tabs-inner::before,
+.bento-tabs-inner::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    var(--wood-grain) 12%,
+    var(--wood-grain) 88%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+.bento-tabs-inner::before { left: 33.333%; }
+.bento-tabs-inner::after { left: 66.666%; }
+
+.bento-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 4px 12px;
+  background: transparent;
+  border: none;
+  color: var(--wood);
+  cursor: pointer;
+  font-family: var(--font-display);
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: visible;
+}
+
+.bento-tab:active {
+  transform: scale(0.97);
+}
+
+/* 顶部细虚线木纹（未选中） */
+.bento-tab-rule {
+  position: absolute;
+  top: 4px;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--wood) 0 3px,
+    transparent 3px 6px
+  );
+  opacity: 0.35;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 编号 ---------- */
+.bento-tab-no {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--wood-light);
+  opacity: 0.7;
+  margin-top: 8px;
+  transition: all 0.3s ease;
+}
+
+/* ---------- 印章图标 ---------- */
+.bento-tab-hanko {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.3s ease;
+  filter: saturate(0.85);
+}
+.bento-tab-hanko-glyph {
+  font-size: 1.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 0 rgba(107, 68, 35, 0.2));
+}
+.bento-tab-hanko-frame {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--tab-accent);
+  border-radius: 4px;
+  opacity: 0.7;
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(-2deg);
+  transition: all 0.3s ease;
+}
+
+/* ---------- 大字汉字 ---------- */
+.bento-tab-kanji {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-top: 6px;
+  color: var(--wood);
+  letter-spacing: 0;
+  transition: color 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 中文标签 ---------- */
+.bento-tab-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-top: 4px;
+  letter-spacing: 0.2em;
+  color: var(--wood-light);
+  transition: color 0.3s ease;
+}
+
+/* ---------- 英文小字 ---------- */
+.bento-tab-en {
+  font-family: var(--font-display);
+  font-size: 0.5rem;
+  letter-spacing: 0.36em;
+  color: var(--wood-light);
+  margin-top: 3px;
+  opacity: 0.55;
+  font-weight: 500;
+}
+
+/* ---------- 时间 ---------- */
+.bento-tab-hour {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+  color: var(--wood);
+  opacity: 0;
+  height: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.4s ease, transform 0.4s ease, height 0.3s ease,
+    margin-top 0.3s ease;
+}
+
+/* ---------- 角标贴纸 ---------- */
+.bento-tab-sticker {
+  position: absolute;
+  top: 0;
+  right: 14%;
+  background: #fff8e1;
+  color: var(--wood);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px 1px 8px;
+  border: 1px dashed var(--wood-light);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 0 0 3px rgba(255, 248, 225, 0.4);
+  transform: rotate(4deg);
+  z-index: 4;
+  animation: stickerDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.bento-tab-sticker-pin {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 4px;
+  height: 4px;
+  background: var(--wood-light);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rice);
+}
+@keyframes stickerDrop {
+  0% {
+    opacity: 0;
+    transform: rotate(20deg) translateY(-12px) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(4deg) translateY(0) scale(1);
+  }
+}
+
+/* ---------- hover 虚线 ---------- */
+.bento-tab-dashes {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.bento-tab-dashes i {
+  display: block;
+  width: 10px;
+  height: 1px;
+  background: var(--wood);
+  opacity: 0.5;
+}
+.bento-tab-dashes.is-on {
+  opacity: 1;
+}
+
+/* ====================================
+   选中态
+   ==================================== */
+.bento-tab--active {
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      color-mix(in srgb, var(--tab-accent) 18%, transparent) 0%,
+      transparent 70%
+    );
+}
+.bento-tab--active::before {
+  content: "";
+  position: absolute;
+  inset: 4px 6px 6px;
+  background: var(--rice);
+  border: 1.5px solid var(--tab-accent);
+  border-radius: 2px;
+  z-index: -1;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 8px 12px -8px color-mix(in srgb, var(--tab-accent) 30%, transparent),
+    0 2px 6px rgba(107, 68, 35, 0.12);
+  animation: cardIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bento-tab--active .bento-tab-rule {
+  height: 3px;
+  background: var(--tab-accent);
+  left: 8%;
+  right: 8%;
+  opacity: 1;
+  background-image: linear-gradient(
+    90deg,
+    var(--tab-accent) 0,
+    var(--tab-accent-deep) 100%
+  );
+}
+
+.bento-tab--active .bento-tab-no {
+  color: var(--tab-accent-deep);
+  opacity: 1;
+}
+
+.bento-tab--active .bento-tab-hanko {
+  transform: translateY(-2px) scale(1.08);
+  filter: saturate(1.2);
+}
+.bento-tab--active .bento-tab-hanko-frame {
+  border-width: 2px;
+  border-style: solid;
+  opacity: 1;
+  background: var(--tab-accent);
+  transform: rotate(0);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--tab-accent) 40%, transparent);
+}
+.bento-tab--active .bento-tab-hanko-glyph {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
+}
+
+.bento-tab--active .bento-tab-kanji {
+  color: var(--tab-accent-deep);
+  transform: scale(1.05);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.bento-tab--active .bento-tab-label {
+  color: var(--tab-accent-deep);
+}
+
+.bento-tab--active .bento-tab-en {
+  color: var(--tab-accent);
+  opacity: 0.9;
+}
+
+.bento-tab--active .bento-tab-hour {
+  opacity: 0.75;
+  height: auto;
+  transform: translateY(0);
+  margin-top: 3px;
+  color: var(--tab-accent-deep);
+}
+
+/* ---------- 朱印：蕞后右下角的小红圆 ---------- */
+.bento-tab-vermilion {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 3;
+  animation: stampIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+.bento-tab-vermilion-circle {
+  position: absolute;
+  inset: 0;
+  background: var(--noon);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.3),
+    0 0 0 1px var(--noon),
+    0 1px 3px rgba(199, 93, 58, 0.5);
+  transform: rotate(-8deg);
+  opacity: 0.9;
+}
+.bento-tab-vermilion-text {
+  position: relative;
+  color: #fbf3df;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(2) rotate(20deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+/* ---------- 入场动画 ---------- */
+.bento-tabs--in .bento-tab {
+  animation: tabIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.bento-tabs--in .bento-tab:nth-child(1) { animation-delay: 0.05s; }
+.bento-tabs--in .bento-tab:nth-child(2) { animation-delay: 0.15s; }
+.bento-tabs--in .bento-tab:nth-child(3) { animation-delay: 0.25s; }
+@keyframes tabIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

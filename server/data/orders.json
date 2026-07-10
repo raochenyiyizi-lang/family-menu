@@ -1,0 +1,22 @@
+{
+  "2026-07-10": {
+    "date": "2026-07-10",
+    "dishes": {
+      "breakfast": [],
+      "lunch": [],
+      "dinner": []
+    },
+    "updatedAt": "2026-07-09T09:32:38.271Z"
+  },
+  "2026-07-11": {
+    "date": "2026-07-11",
+    "dishes": {
+      "breakfast": [
+        "breakfast-7"
+      ],
+      "lunch": [],
+      "dinner": []
+    },
+    "updatedAt": "2026-07-10T03:30:30.349Z"
+  }
+}
