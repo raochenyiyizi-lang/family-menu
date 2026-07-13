@@ -103,3 +103,74 @@
   font-size: 0.85rem;
   opacity: 0.9;
 }
+
+/* 屏幕较小时缩小按钮大小，防止滚动条 */
+@media (max-width: 480px) {
+  .mode-select {
+    gap: 32px;
+    padding: 20px;
+  }
+
+  .mode-select-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .mode-select-buttons {
+    gap: 14px;
+    max-width: 280px;
+  }
+
+  .mode-btn {
+    padding: 24px 16px;
+    gap: 6px;
+  }
+
+  .mode-btn-icon {
+    font-size: 2rem;
+  }
+
+  .mode-btn-label {
+    font-size: 1.1rem;
+  }
+
+  .mode-btn-desc {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .mode-select {
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .mode-select-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .mode-select-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .mode-select-buttons {
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .mode-btn {
+    padding: 18px 12px;
+    border-radius: 12px;
+  }
+
+  .mode-btn-icon {
+    font-size: 1.6rem;
+  }
+
+  .mode-btn-label {
+    font-size: 1rem;
+  }
+
+  .mode-btn-desc {
+    font-size: 0.72rem;
+  }
+}

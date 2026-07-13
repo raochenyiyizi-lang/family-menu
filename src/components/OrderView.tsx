@@ -44,6 +44,7 @@ export default function OrderView({ onBack }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [animKey, setAnimKey] = useState(0);
   const prevTab = useRef<MealKey>(activeTab);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const currentDishes = useMemo(
     () => dishes.filter((d) => d.category.includes(activeTab)),
@@ -76,6 +77,9 @@ export default function OrderView({ onBack }: Props) {
     if (prevTab.current !== activeTab) {
       setAnimKey((k) => k + 1);
       prevTab.current = activeTab;
+      if (contentRef.current) {
+        contentRef.current.scrollTop = 0;
+      }
     }
   }, [activeTab]);
 
@@ -179,7 +183,7 @@ export default function OrderView({ onBack }: Props) {
         counts={tabCounts}
       />
 
-      <div className="order-view-content">
+      <div className="order-view-content" ref={contentRef}>
         {loaded ? (
           <div key={animKey} className="meal-pane">
             <MealSection

@@ -1,7 +1,8 @@
 .order-view {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   position: relative;
 }
 
@@ -23,6 +24,7 @@
 .order-view-header {
   padding: 18px 18px 6px;
   display: flex;
+  flex-shrink: 0;
   align-items: flex-end;
   gap: 14px;
 }
@@ -81,6 +83,11 @@
   touch-action: pan-x;
   min-width: 0;
   width: 100%;
+  flex-shrink: 0;
+}
+
+/* BentoTabs 固定在筛选栏下方 */
+.order-view > .bento-tabs {
   flex-shrink: 0;
 }
 

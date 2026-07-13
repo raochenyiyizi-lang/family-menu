@@ -122,6 +122,8 @@
 .bento-tab-hanko-glyph {
   font-size: 1.4rem;
   line-height: 1;
+  position: relative;
+  z-index: 1;
   filter: drop-shadow(0 1px 0 rgba(107, 68, 35, 0.2));
 }
 .bento-tab-hanko-frame {
@@ -308,12 +310,14 @@
   border-width: 2px;
   border-style: solid;
   opacity: 1;
-  background: var(--tab-accent);
+  background: color-mix(in srgb, var(--tab-accent) 45%, white);
   transform: rotate(0);
-  box-shadow: 0 2px 4px color-mix(in srgb, var(--tab-accent) 40%, transparent);
+  box-shadow: 
+    0 2px 6px color-mix(in srgb, var(--tab-accent) 25%, transparent),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
 }
 .bento-tab--active .bento-tab-hanko-glyph {
-  filter: brightness(0) invert(1) drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.2));
 }
 
 .bento-tab--active .bento-tab-kanji {

@@ -22,11 +22,21 @@
 }
 .manage-view > * { position: relative; z-index: 1; }
 
+/* ---------- 固定顶部容器 ---------- */
+.manage-view-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  box-shadow: 0 2px 8px rgba(107, 68, 35, 0.08);
+}
+
 /* ---------- 顶部 ---------- */
 .manage-view-header {
   padding: 18px 18px 12px;
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
   gap: 12px;
 }
 
@@ -41,6 +51,11 @@
   border-radius: 999px;
   flex-shrink: 0;
   letter-spacing: 0.1em;
+  min-width: 72px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .back-btn:hover {
   background: var(--wood);
@@ -49,8 +64,11 @@
 }
 
 .manage-view-title {
-  flex: 1;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
 }
 .manage-view-eyebrow {
   display: block;
@@ -85,6 +103,78 @@
 .manage-reset-btn:hover {
   border-color: var(--noon);
   color: var(--noon);
+}
+
+/* ---------- 搜索框 ---------- */
+.manage-search {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.manage-search-input {
+  padding: 6px 12px;
+  padding-right: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--rice);
+  color: var(--wood);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  min-width: 72px;
+  width: 72px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.manage-search-input::placeholder {
+  color: var(--wood-light);
+  opacity: 0.6;
+}
+
+.manage-search-input:focus,
+.manage-search-input.is-active {
+  width: 120px;
+  border-color: var(--wood);
+  background: #fffdf5;
+  box-shadow: 0 2px 8px rgba(107, 68, 35, 0.1);
+}
+
+.manage-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--rice-deep);
+  border: none;
+  color: var(--wood);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  animation: clearBtnIn 0.3s ease;
+}
+
+@keyframes clearBtnIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.manage-search-clear:hover {
+  background: var(--noon);
+  color: var(--rice);
+  transform: translateY(-50%) scale(1.1);
 }
 
 /* ---------- Tab ---------- */

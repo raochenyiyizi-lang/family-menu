@@ -69,12 +69,23 @@ export default function ManageView({ onBack }: Props) {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchActive, setIsSearchActive] = useState(false);
 
-  const currentDishes = useMemo(
-    () => dishes.filter((d) => d.category.includes(activeTab)),
-    [dishes, activeTab]
-  );
+  const currentDishes = useMemo(() => {
+    let filtered = dishes.filter((d) => d.category.includes(activeTab));
+    
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(d => 
+        d.name.toLowerCase().includes(query) ||
+        d.description.toLowerCase().includes(query) ||
+        DISH_TAG_LABELS[d.tag].toLowerCase().includes(query)
+      );
+    }
+    
+    return filtered;
+  }, [dishes, activeTab, searchQuery]);
 
   function handleSave() {
     if (!form.name.trim()) return;
@@ -110,46 +121,56 @@ export default function ManageView({ onBack }: Props) {
 
   return (
     <div className="manage-view">
-      {/* 顶部 */}
-      <div className="manage-view-header">
-        <button className="back-btn" onClick={onBack}>
-          ← 返回
-        </button>
-        <div className="manage-view-title">
-          <span className="manage-view-eyebrow">菜谱账本</span>
-          <h1>管理菜单</h1>
-        </div>
-        <button
-          className="manage-reset-btn"
-          onClick={() => {
-            if (confirmReset) {
-              resetDishes();
-              setConfirmReset(false);
-            } else {
-              setConfirmReset(true);
-              setTimeout(() => setConfirmReset(false), 3000);
-            }
-          }}
-        >
-          {confirmReset ? "再点确认" : "恢复默认"}
-        </button>
-      </div>
-
-      {/* Tab 切换 */}
-      <div className="manage-tabs">
-        {CATEGORY_OPTIONS.map((cat) => (
-          <button
-            key={cat}
-            className={`manage-tab ${activeTab === cat ? "manage-tab--active" : ""}`}
-            onClick={() => setActiveTab(cat)}
-          >
-            <span className="manage-tab-kanji">{MEAL_KANJI[cat]}</span>
-            <span className="manage-tab-label">{MEAL_LABELS[cat]}</span>
-            <span className="manage-tab-count">
-              {dishes.filter((d) => d.category.includes(cat)).length}
-            </span>
+      {/* 顶部 - 固定在顶部 */}
+      <div className="manage-view-sticky">
+        <div className="manage-view-header">
+          <button className="back-btn" onClick={onBack}>
+            ← 返回
           </button>
-        ))}
+          <div className="manage-view-title">
+            <span className="manage-view-eyebrow">菜谱账本</span>
+            <h1>管理菜单</h1>
+          </div>
+          
+          {/* 搜索框 */}
+          <div className="manage-search">
+            <input
+              type="text"
+              className={`manage-search-input ${isSearchActive ? "is-active" : ""}`}
+              placeholder="搜索菜品..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setIsSearchActive(true)}
+              onBlur={() => setIsSearchActive(false)}
+            />
+            {searchQuery && (
+              <button
+                className="manage-search-clear"
+                onClick={() => setSearchQuery("")}
+                aria-label="清除搜索"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Tab 切换 */}
+        <div className="manage-tabs">
+          {CATEGORY_OPTIONS.map((cat) => (
+            <button
+              key={cat}
+              className={`manage-tab ${activeTab === cat ? "manage-tab--active" : ""}`}
+              onClick={() => setActiveTab(cat)}
+            >
+              <span className="manage-tab-kanji">{MEAL_KANJI[cat]}</span>
+              <span className="manage-tab-label">{MEAL_LABELS[cat]}</span>
+              <span className="manage-tab-count">
+                {dishes.filter((d) => d.category.includes(cat)).length}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* 列表 */}
